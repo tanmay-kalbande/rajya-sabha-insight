@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajya Sabha Intelligence Dashboard | MP Analysis 2026</title>
+    <meta name="description" content="Interactive intelligence dashboard analyzing 226 Rajya Sabha MPs — criminal records, assets, party distribution, demographics and more. Search, filter and explore every MP. Data sourced from ADR.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23cfc9c2'>◈</text></svg>">
+</head>
+<body>
+
+    <!-- Background Layers -->
+    <div class="bg-wrapper">
+        <div class="bg-grain"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-orb bg-orb-a"></div>
+        <div class="bg-orb bg-orb-b"></div>
+        <div class="bg-orb bg-orb-c"></div>
+    </div>
+
+    <!-- Frame Border -->
+    <div class="frame"></div>
+
+    <!-- Mobile / Small Screen Block -->
+    <div id="mobile-block">
+        <div class="mobile-glyph">◈</div>
+        <h2>Desktop Experience Only</h2>
+        <p>This dashboard is crafted for screens 1200px and wider. Please switch to a desktop or laptop display.</p>
+    </div>
+
+    <!-- App Shell -->
+    <div class="app" id="dashboard">
+
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="logo">
+                <span class="logo-mark">◈</span>
+                <div class="logo-text">RAJYA SABHA<span>//</span></div>
+            </div>
+            <div class="header-center">
+                <div class="header-tag"><span class="dot"></span>CRIMINAL · FINANCIAL · DEMOGRAPHIC ANALYSIS</div>
+            </div>
+            <div class="header-stats" id="headerStats">
+                <div class="hstat"><div class="v" id="hstat-mps">—</div><div class="l">TOTAL MPS</div></div>
+                <div class="hstat"><div class="v" id="hstat-wealth">—</div><div class="l">COMBINED WEALTH</div></div>
+                <div class="hstat"><div class="v" id="hstat-cases">—</div><div class="l">WITH CASES</div></div>
+            </div>
+        </header>
+
+        <!-- Main Content — Member Directory -->
+        <main class="main" id="mainContent">
+            <!-- Sleek Top Control Deck -->
+            <div class="control-deck">
+                <div class="deck-row">
+                    <div class="main-title-wrap">
+                        <div class="main-title">MEMBER <span>DIRECTORY</span></div>
+                    </div>
+                    
+                    <div class="search-wrap">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" class="search-input" id="memberSearch" placeholder="Filter by name, party, or state...">
+                    </div>
+
+                    <div class="sort-wrap">
+                        <div class="view-toggle" id="sortToggle">
+                            <button data-sort="wealth" class="active">WEALTH</button>
+                            <button data-sort="name">NAME</button>
+                            <button data-sort="cases">CASES</button>
+                            <button data-sort="age">AGE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horizontal Party Quick Filter Track -->
+                <div class="party-track-wrap">
+                    <div class="party-track" id="partyList"></div>
+                </div>
+            </div>
+
+            <!-- Member Directory Count -->
+            <div class="directory-meta">
+                <div class="main-sub" id="memberCount">Loading...</div>
+            </div>
+
+            <div class="member-list" id="memberList"></div>
+        </main>
+
+        <!-- Detail Panel (Right) -->
+        <aside class="detail-panel" id="detailPanel">
+            <div class="panel-label">OVERVIEW</div>
+            <div class="compact-stats" id="compactStats"></div>
+
+            <div class="panel-label">PARTY STRENGTH</div>
+            <div class="compact-chart-card donut-layout" id="partyChartCard">
+                <canvas id="canvasParty"></canvas>
+                <div class="legend-list" id="legendParty"></div>
+            </div>
+
+            <div class="panel-label">WEALTH SPECTRUM</div>
+            <div class="compact-chart-card donut-layout" id="wealthChartCard">
+                <canvas id="canvasWealth"></canvas>
+                <div class="legend-list" id="legendWealth"></div>
+            </div>
+
+            <div class="panel-label">CRIMINAL SPECTRUM</div>
+            <div class="compact-chart-card donut-layout" id="criminalChartCard">
+                <canvas id="canvasCriminal"></canvas>
+                <div class="legend-list" id="legendCriminal"></div>
+            </div>
+
+            <div class="panel-label">CRIMINAL BY PARTY</div>
+            <div class="compact-chart-card" id="bodyCriminalParty"></div>
+
+            <div class="panel-label">AGE DISTRIBUTION</div>
+            <div class="compact-chart-card" id="bodyAge"></div>
+        </aside>
+
+        <!-- Footer / Ticker -->
+        <footer class="footer" id="footer">
+            <div class="ticker-mask">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Detail Overlay -->
+    <div id="detail-overlay" class="detail-hidden">
+        <div class="detail-backdrop" id="detailBackdrop"></div>
+        <div class="detail-card">
+            <button class="detail-close" id="detailClose">×</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
